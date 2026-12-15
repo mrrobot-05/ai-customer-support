@@ -14,3 +14,10 @@ token.json
 credentials.json
 node_modules/
 dashboard/dist/
+
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.azure/
+*.log
+.DS_Store

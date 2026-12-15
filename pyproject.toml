@@ -1,8 +1,9 @@
 [project]
 name = "ai-customer-support"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI customer-support agent for a fictional motorcycle and bicycle shop: Gmail triage, knowledge-grounded replies, evals, and an admin console."
 readme = "README.md"
+authors = [{ name = "Aditya" }]
 requires-python = ">=3.13"
 dependencies = [
     "fastapi[standard]>=0.168.0",
