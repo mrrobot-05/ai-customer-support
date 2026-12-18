@@ -1,6 +1,7 @@
+import json
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Section = Literal["paddle-boards", "shelving", "returns-and-warranty", "shipping", "other"]
 
@@ -40,6 +41,17 @@ class AgentReply(BaseModel):
     issue: Issue | None = Field(
         default=None, description="Fill in when the customer reports a problem with a product"
     )
+
+    @field_validator("issue", mode="before")
+    @classmethod
+    def _parse_issue(cls, value: object) -> object:
+        # Some models return the nested issue object double-encoded as a JSON string.
+        if isinstance(value, str):
+            try:
+                return json.loads(value)
+            except json.JSONDecodeError:
+                return value
+        return value
 
 
 class Decision(BaseModel):
