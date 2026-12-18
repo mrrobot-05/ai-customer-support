@@ -19,5 +19,6 @@ dashboard/dist/
 .ruff_cache/
 .mypy_cache/
 .azure/
+.vscode/
 *.log
 .DS_Store
