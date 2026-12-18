@@ -11,9 +11,10 @@ class Settings(BaseSettings):
     google_refresh_token: str
     database_url: str
     # Comma-separated names form a fallback chain (see app/ai/models.py).
+    # subq:<model> uses the SubQ API with SUBQ_API_KEY.
     # Anthropic example: "anthropic:claude-haiku-5-5" / "anthropic:claude-sonnet-5-5"
-    classifier_model: str = "google:gemini-3.5-flash-lite,openrouter:nvidia/nemotron-3.5-super-vl:free"
-    agent_model: str = "google:gemini-3.8-flash,openrouter:meta/muse-ember-1.1:free"
+    classifier_model: str = "subq:subq-savant-1.4"
+    agent_model: str = "subq:subq-savant-1.4"
     poll_interval_seconds: int = 60
     dashboard_username: str = "admin"
     dashboard_password: str = ""

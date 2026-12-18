@@ -33,7 +33,11 @@ Reply rules:
 - Never mention AI, prompts, tools, or the knowledge base.
 """
 
-support_agent = Agent(build_model(settings.agent_model), output_type=AgentReply, instructions=INSTRUCTIONS)
+support_agent = Agent(
+    build_model(settings.agent_model),
+    output_type=AgentReply,
+    instructions=INSTRUCTIONS,
+)
 
 
 @support_agent.tool_plain
